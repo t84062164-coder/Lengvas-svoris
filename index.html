@@ -3,77 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lengvas Svoris — Programos apžvalga</title>
+  <title>Lengvas Svoris — Individuali programa</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; line-height: 1.5; color: #1b2420; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #d9e2dc; padding-bottom: 16px; }
-    .lang-bar button { padding: 6px 10px; cursor: pointer; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { border: 1px solid #d9e2dc; border-radius: 10px; padding: 12px; }
-    .card img { width: 100%; height: auto; border-radius: 6px; display: block; }
-    .cta { display: inline-block; margin-top: 20px; padding: 12px 18px; background: #1f6f54; color: #fff; text-decoration: none; border-radius: 8px; }
-    footer { margin-top: 32px; font-size: 0.9rem; color: #52606d; }
+    :root { --primary: #1f6f54; --bg: #f6f9f7; --text: #1b2420; --muted: #52606d; --border: #d9e2dc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 24px 20px; }
+    header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1020px; margin: 0 auto; }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .lang-bar button { border: 1px solid var(--border); background: #fff; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+    .hero { text-align: center; padding: 40px 20px 24px; }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+    .btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+    .section { margin-top: 36px; }
+    .section h2 { text-align: center; margin-bottom: 8px; }
+    .disclaimer { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card img { width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+    .badge { display: inline-block; background: #e6f2ed; color: var(--primary); font-weight: 700; font-size: 0.85rem; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+    .calc-box, .pdf-section { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 640px; margin: 36px auto 0; text-align: center; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; text-align: left; }
+    input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 4px; }
+    .result-box { margin-top: 16px; padding: 14px; background: #eef6f2; border-radius: 10px; color: var(--primary); font-weight: 700; }
+    footer { text-align: center; padding: 28px; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1 id="title">Lengvas Svoris</h1>
-      <p id="subtitle">Individuali mitybos ir aktyvumo įpročių programa</p>
+<header>
+  <div class="nav">
+    <div class="brand">Lengvas Svoris</div>
+    <div class="lang-bar">
+      <button onclick="setLang('lt')">LT</button>
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('de')">DE</button>
+      <button onclick="setLang('es')">ES</button>
+      <button onclick="setLang('ru')">RU</button>
     </div>
-    <div class="lang-bar" aria-label="Kalbos pasirinkimas">
-      <button type="button" onclick="setLang('lt')">LT</button>
-      <button type="button" onclick="setLang('en')">EN</button>
-      <button type="button" onclick="setLang('de')">DE</button>
-      <button type="button" onclick="setLang('es')">ES</button>
-      <button type="button" onclick="setLang('ru')">RU</button>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1 id="hero-title">Tvarus svorio mažinimas be alinančių dietų</h1>
+    <p id="hero-sub">Individuali mitybos ir kasdienio aktyvumo įpročių programa, pritaikyta jūsų gyvenimo ritmui.</p>
+    <a href="#calculator" class="btn">Apskaičiuoti savo planą</a>
+  </section>
+  <section class="section">
+    <h2>Programos dalyvių pavyzdžiai</h2>
+    <p class="disclaimer">Iliustraciniai / DI sugeneruoti pavyzdžiai. Individualūs rezultatai skiriasi. Tai nėra medicininė diagnozė ar gydymas.</p>
+    <div class="grid-2">
+      <div class="card"><img src="elena.jpeg" alt="Elena"><span class="badge">-14 kg / 16 sav.</span><h3>Elena, 34 m.</h3><p>Subalansuota mityba ir kasdieniai 30 min. pasivaikščiojimai.</p></div>
+      <div class="card"><img src="andrius.jpeg" alt="Andrius"><span class="badge">-18 kg / 20 sav.</span><h3>Andrius, 41 m.</h3><p>Aiškus porcijų planas ir paprasti pietų receptai dirbant sėdimą darbą.</p></div>
     </div>
-  </header>
-
-  <main>
-    <p id="disclaimer">Iliustraciniai / DI sugeneruoti pavyzdžiai. Tai nėra medicininė diagnozė ar gydymas.</p>
-
-    <div class="grid">
-      <div class="card">
-        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc_2.jpeg" alt="Transformacijos pavyzdys – moteris">
-        <p>Elena, 34</p>
-      </div>
-      <div class="card">
-        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (1)_2.jpeg" alt="Transformacijos pavyzdys – vyras">
-        <p>Andrius, 41</p>
-      </div>
-      <div class="card">
-        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (2)_2.jpeg" alt="Dr. Viktorija Ramanauskienė">
-        <p>Dr. Viktorija Ramanauskienė</p>
-      </div>
-      <div class="card">
-        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (3)_2.jpeg" alt="Gyd. Tomas Beržanskis">
-        <p>Gyd. Tomas Beržanskis</p>
-      </div>
+  </section>
+  <section class="section">
+    <h2>Programos konsultantai</h2>
+    <div class="grid-2">
+      <div class="card"><img src="viktorija.jpeg" alt="Dr. Viktorija"><h3>Dr. Viktorija Ramanauskienė</h3><p>Mitybos ir metabolinės sveikatos konsultantė.</p></div>
+      <div class="card"><img src="tomas.jpeg" alt="Gyd. Tomas"><h3>Gyd. Tomas Beržanskis</h3><p>Gyvensenos ir fizinio aktyvumo specialistas.</p></div>
     </div>
-
-    <a class="cta" id="pdf-link" href="lengvas_svoris.pdf.pdf" target="_blank" rel="noopener">Atsisiųsti programos apžvalgą (PDF)</a>
-  </main>
-
-  <footer>
-    <p>2026 Lengvas Svoris</p>
-  </footer>
-
-  <script>
-    const texts = {
-      lt: { title: 'Lengvas Svoris', subtitle: 'Individuali mitybos ir aktyvumo įpročių programa', pdf: 'Atsisiųsti programos apžvalgą (PDF)' },
-      en: { title: 'Lengvas Svoris', subtitle: 'Personal nutrition and activity habits program', pdf: 'Download program overview (PDF)' },
-      de: { title: 'Lengvas Svoris', subtitle: 'Individuelles Ernährungs- und Bewegungsprogramm', pdf: 'Programmübersicht herunterladen (PDF)' },
-      es: { title: 'Lengvas Svoris', subtitle: 'Programa personal de hábitos de nutrición y actividad', pdf: 'Descargar resumen del programa (PDF)' },
-      ru: { title: 'Lengvas Svoris', subtitle: 'Индивидуальная программа питания и привычек', pdf: 'Скачать обзор программы (PDF)' }
-    };
-    function setLang(lang) {
-      const t = texts[lang] || texts.lt;
-      document.documentElement.lang = lang;
-      document.getElementById('title').textContent = t.title;
-      document.getElementById('subtitle').textContent = t.subtitle;
-      document.getElementById('pdf-link').textContent = t.pdf;
-    }
-  </script>
+  </section>
+  <section class="calc-box" id="calculator">
+    <h2>Programos trukmės skaičiuoklė</h2>
+    <div class="calc-grid">
+      <div><label>Dabartinis svoris (kg)<input type="number" id="curW" value="85" oninput="calcPlan()"></label></div>
+      <div><label>Norimas svoris (kg)<input type="number" id="goalW" value="73" oninput="calcPlan()"></label></div>
+    </div>
+    <div class="result-box" id="res-val">16–24 savaitės (~0.5–0.75 kg/sav.)</div>
+  </section>
+  <section class="pdf-section">
+    <h2>Išsami programos apžvalga (PDF)</h2>
+    <a class="btn" id="pdf-link" href="lengvas_svoris.pdf" target="_blank">Atsisiųsti programos apžvalgą (PDF)</a>
+  </section>
+</main>
+<footer><p>© 2026 Lengvas Svoris</p></footer>
+<script>
+  const i18n = {
+    lt: { t: 'Tvarus svorio mažinimas be alinančių dietų', s: 'Individuali mitybos ir kasdienio aktyvumo įpročių programa.', p: 'Atsisiųsti programos apžvalgą (PDF)', w: 'savaitės' },
+    en: { t: 'Sustainable weight loss without exhausting diets', s: 'Personalized nutrition and daily activity program.', p: 'Download program overview (PDF)', w: 'weeks' },
+    de: { t: 'Nachhaltig abnehmen ohne anstrengende Diäten', s: 'Individuelles Ernährungs- und Bewegungsprogramm.', p: 'Programmübersicht herunterladen (PDF)', w: 'Wochen' },
+    es: { t: 'Pérdida de peso sostenible sin dietas agotadoras', s: 'Programa personalizado de nutrición y hábitos diarios.', p: 'Descargar resumen del programa (PDF)', w: 'semanas' },
+    ru: { t: 'Устойчивое снижение веса без изнурительных диет', s: 'Индивидуальная программа питания и привычек.', p: 'Скачать обзор программы (PDF)', w: 'недель' }
+  };
+  let lang = 'lt';
+  function setLang(l) {
+    lang = l; const d = i18n[l];
+    document.getElementById('hero-title').textContent = d.t;
+    document.getElementById('hero-sub').textContent = d.s;
+    document.getElementById('pdf-link').textContent = d.p;
+    calcPlan();
+  }
+  function calcPlan() {
+    const diff = Math.max(0, (parseFloat(document.getElementById('curW').value) || 0) - (parseFloat(document.getElementById('goalW').value) || 0));
+    const w = i18n[lang].w;
+    document.getElementById('res-val').textContent = diff === 0 ? '4–8 ' + w : Math.ceil(diff / 0.75) + '–' + Math.ceil(diff / 0.5) + ' ' + w;
+  }
+</script>
 </body>
 </html>
