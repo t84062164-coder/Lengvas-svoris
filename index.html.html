@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lengvas Svoris — Programos apžvalga</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; line-height: 1.5; color: #1b2420; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #d9e2dc; padding-bottom: 16px; }
+    .lang-bar button { padding: 6px 10px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { border: 1px solid #d9e2dc; border-radius: 10px; padding: 12px; }
+    .card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .cta { display: inline-block; margin-top: 20px; padding: 12px 18px; background: #1f6f54; color: #fff; text-decoration: none; border-radius: 8px; }
+    footer { margin-top: 32px; font-size: 0.9rem; color: #52606d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="title">Lengvas Svoris</h1>
+      <p id="subtitle">Individuali mitybos ir aktyvumo įpročių programa</p>
+    </div>
+    <div class="lang-bar" aria-label="Kalbos pasirinkimas">
+      <button type="button" onclick="setLang('lt')">LT</button>
+      <button type="button" onclick="setLang('en')">EN</button>
+      <button type="button" onclick="setLang('de')">DE</button>
+      <button type="button" onclick="setLang('es')">ES</button>
+      <button type="button" onclick="setLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="disclaimer">Iliustraciniai / DI sugeneruoti pavyzdžiai. Tai nėra medicininė diagnozė ar gydymas.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc_2.jpeg" alt="Transformacijos pavyzdys – moteris">
+        <p>Elena, 34</p>
+      </div>
+      <div class="card">
+        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (1)_2.jpeg" alt="Transformacijos pavyzdys – vyras">
+        <p>Andrius, 41</p>
+      </div>
+      <div class="card">
+        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (2)_2.jpeg" alt="Dr. Viktorija Ramanauskienė">
+        <p>Dr. Viktorija Ramanauskienė</p>
+      </div>
+      <div class="card">
+        <img src="Gemini_Generated_Image_35ab4bdac7ef49cc (3)_2.jpeg" alt="Gyd. Tomas Beržanskis">
+        <p>Gyd. Tomas Beržanskis</p>
+      </div>
+    </div>
+
+    <a class="cta" id="pdf-link" href="lengvas_svoris.pdf.pdf" target="_blank" rel="noopener">Atsisiųsti programos apžvalgą (PDF)</a>
+  </main>
+
+  <footer>
+    <p>2026 Lengvas Svoris</p>
+  </footer>
+
+  <script>
+    const texts = {
+      lt: { title: 'Lengvas Svoris', subtitle: 'Individuali mitybos ir aktyvumo įpročių programa', pdf: 'Atsisiųsti programos apžvalgą (PDF)' },
+      en: { title: 'Lengvas Svoris', subtitle: 'Personal nutrition and activity habits program', pdf: 'Download program overview (PDF)' },
+      de: { title: 'Lengvas Svoris', subtitle: 'Individuelles Ernährungs- und Bewegungsprogramm', pdf: 'Programmübersicht herunterladen (PDF)' },
+      es: { title: 'Lengvas Svoris', subtitle: 'Programa personal de hábitos de nutrición y actividad', pdf: 'Descargar resumen del programa (PDF)' },
+      ru: { title: 'Lengvas Svoris', subtitle: 'Индивидуальная программа питания и привычек', pdf: 'Скачать обзор программы (PDF)' }
+    };
+    function setLang(lang) {
+      const t = texts[lang] || texts.lt;
+      document.documentElement.lang = lang;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('pdf-link').textContent = t.pdf;
+    }
+  </script>
+</body>
+</html>
