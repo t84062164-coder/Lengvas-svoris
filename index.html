@@ -77,7 +77,53 @@
     <a class="btn" id="pdf-link" href="lengvas_svoris.pdf" target="_blank">Atsisiųsti programos apžvalgą (PDF)</a>
   </section>
 </main>
-<footer><p>© 2026 Lengvas Svoris</p></footer>
+<section style="background:#fff;border:1px solid #d9e2dc;border-radius:12px;padding:20px;margin:24px auto;max-width:720px;">
+  <h2>Individualaus plano anketa</h2>
+  <p style="font-size:0.88rem;color:#52606d;">Duomenys niekur nesiunčiami — viskas skaičiuojama tik jūsų įrenginyje.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+    <label>Lytis<select id="sex"><option value="f">Moteris</option><option value="m">Vyras</option></select></label>
+    <label>Amžius (metai)<input type="number" id="age" value="35"></label>
+    <label>Dabartinis svoris (kg)<input type="number" id="w" value="85"></label>
+    <label>Norimas svoris (kg)<input type="number" id="gw" value="73"></label>
+    <label>Ūgis (cm)<input type="number" id="h" value="172"></label>
+    <label>Darbas ir judrumas<select id="act"><option value="1.2">Sėdimas darbas / mažai judu</option><option value="1.375">Mišrus / vidutiniškai judu</option><option value="1.55">Fizinis darbas / aktyviai sportuoju</option></select></label>
+  </div>
+  <label style="display:block;margin-top:12px;">Informacija apie save ir ligų pastabos<textarea id="health" rows="2" style="width:100%;margin-top:4px;"></textarea></label>
+  <button type="button" class="btn" onclick="showPrices()" style="cursor:pointer;">Sukurti individualų planą ir matyti kainas</button>
+</section>
+
+<section id="kainos" style="display:none;max-width:820px;margin:24px auto;">
+  <div id="plan-res" style="background:#eef6f2;padding:16px;border-radius:10px;margin-bottom:16px;"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    <div class="card"><h3>Bazinis planas</h3><p style="font-size:1.6rem;font-weight:800;color:#1f6f54;">13 €</p><p>Mitybos gairės + pigiausių produktų sąrašas</p><a href="#moketi-13" class="btn">Pasirinkti (13 €)</a></div>
+    <div class="card" style="border:2px solid #1f6f54;"><h3>Individualus planas</h3><p style="font-size:1.6rem;font-weight:800;color:#1f6f54;">27 €</p><p>Asmeninis kalorijų planas + receptai sėdimam darbui</p><a href="#moketi-27" class="btn">Pasirinkti (27 €)</a></div>
+    <div class="card"><h3>VIP planas</h3><p style="font-size:1.6rem;font-weight:800;color:#1f6f54;">47 €</p><p>Pilnas planas + pritaikymas pagal sveikatos pastabas</p><a href="#moketi-47" class="btn">Pasirinkti (47 €)</a></div>
+  </div>
+  <div style="text-align:center;margin-top:16px;padding:12px;background:#fff;border:1px solid #d9e2dc;border-radius:8px;">
+    <strong>Saugus atsiskaitymas banko kortele:</strong> VISA, Mastercard, Maestro, Amex, Apple Pay, Google Pay, Bizum
+  </div>
+</section>
+
+<script>
+function showPrices() {
+  const s = document.getElementById('sex').value;
+  const a = +document.getElementById('age').value || 35;
+  const w = +document.getElementById('w').value || 80;
+  const gw = +document.getElementById('gw').value || 70;
+  const h = +document.getElementById('h').value || 170;
+  const act = +document.getElementById('act').value || 1.2;
+  const bmr = s === 'm' ? (10*w + 6.25*h - 5*a + 5) : (10*w + 6.25*h - 5*a - 161);
+  const kcal = Math.max(s === 'm' ? 1500 : 1200, Math.round(bmr * act - 450));
+  const diff = Math.max(0, w - gw);
+  const weeks = diff === 0 ? '4–8' : Math.ceil(diff/0.75) + '–' + Math.ceil(diff/0.5);
+  document.getElementById('plan-res').innerHTML =
+    '<strong>Jūsų privatus įvertinimas:</strong> Norma: <b>~' + kcal + ' kcal/d.</b> | Trukmė: <b>' + weeks + ' sav.</b><br>' +
+    '<small>Pigiausias dienos krepšelis (~5 € / $5.80 / 450 ₽): avižos (100g), kiaušiniai (3 vnt.), vištiena (200g), grikiai/ryžiai (100g), daržovės (300g), varškė (200g).</small>';
+  const k = document.getElementById('kainos');
+  k.style.display = 'block';
+  k.scrollIntoView({behavior:'smooth'});
+}
+</script><footer><p>© 2026 Lengvas Svoris</p></footer>
 <script>
   const i18n = {
     lt: { t: 'Tvarus svorio mažinimas be alinančių dietų', s: 'Individuali mitybos ir kasdienio aktyvumo įpročių programa.', p: 'Atsisiųsti programos apžvalgą (PDF)', w: 'savaitės' },
