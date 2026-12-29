@@ -205,7 +205,7 @@ document.querySelectorAll('.lang-bar button').forEach(b => b.addEventListener('c
   const l = b.textContent.trim().toLowerCase(); document.querySelectorAll('a[href*="stripe.com"]').forEach(a => { const u = new URL(a.href); if (l === 'lt') u.searchParams.delete('locale'); else u.searchParams.set('locale', l); a.href = u.toString(); });
   document.querySelectorAll('h2,h3,p,a,button,summary,option,strong').forEach(el => { if (el.children.length === 0) { if (!el.dataset.s) el.dataset.s = el.textContent.trim(); el.textContent = (l === 'lt') ? el.dataset.s : (trFull[el.dataset.s]?.[l] || el.textContent); } });
   document.querySelectorAll('label').forEach(lb => { const t = Array.from(lb.childNodes).find(n => n.nodeType === 3 && n.textContent.trim()); if (t) { if (!lb.dataset.s) lb.dataset.s = t.textContent.trim(); t.textContent = (l === 'lt') ? lb.dataset.s : (trFull[lb.dataset.s]?.[l] || t.textContent); } });
-}));
+}));document.querySelector('.lang-bar button:nth-child(2)').click();
 </script>
 </body>
 </html>
