@@ -156,23 +156,11 @@ function showPrices() {
   }
 </script>
 <script>
-const trDict = {
-  "Programos dalyvių pavyzdžiai": { en: "Participant examples", es: "Ejemplos de participantes", de: "Teilnehmerbeispiele", ru: "Примеры участников" },
-  "Programos konsultantai": { en: "Program consultants", es: "Consultores del programa", de: "Programmberater", ru: "Консультанты программы" },
-  "Programos trukmės skaičiuoklė": { en: "Program duration calculator", es: "Calculadora de duración", de: "Programmdauer-Rechner", ru: "Калькулятор длительности" },
-  "Individualaus plano anketa": { en: "Individual plan form", es: "Formulario del plan individual", de: "Individueller Plan-Fragebogen", ru: "Анкета индивидуального плана" },
-  "Sukurti individualų planą ir matyti kainas": { en: "Create plan and see prices", es: "Crear plan y ver precios", de: "Plan erstellen & Preise sehen", ru: "Создать план и узнать цены" },
-  "Bazinis planas": { en: "Basic plan", es: "Plan básico", de: "Basisplan", ru: "Базовый план" },
-  "Individualus planas": { en: "Individual plan", es: "Plan individual", de: "Individueller Plan", ru: "Индивидуальный план" },
-  "VIP planas": { en: "VIP plan", es: "Plan VIP", de: "VIP-Plan", ru: "VIP-план" },
-  "Pasirinkti (13 €)": { en: "Select (13 €)", es: "Elegir (13 €)", de: "Wählen (13 €)", ru: "Выбрать (13 €)" },
-  "Pasirinkti (27 €)": { en: "Select (27 €)", es: "Elegir (27 €)", de: "Wählen (27 €)", ru: "Выбрать (27 €)" },
-  "Pasirinkti (47 €)": { en: "Select (47 €)", es: "Elegir (47 €)", de: "Wählen (47 €)", ru: "Выбрать (47 €)" },
-  "Dažniausiai užduodami klausimai (DUK)": { en: "Frequently Asked Questions (FAQ)", es: "Preguntas frecuentes (FAQ)", de: "Häufig gestellte Fragen (FAQ)", ru: "Часто задаваемые вопросы (FAQ)" }
-};
-document.querySelectorAll('.lang-bar button').forEach(b => b.addEventListener('click', () => {
-  const c = b.textContent.trim().toLowerCase();
-  document.querySelectorAll('h2,h3,p,a,button,label,summary').forEach(el => { if (!el.dataset.o) el.dataset.o = el.textContent.trim(); el.textContent = (c === 'lt') ? el.dataset.o : (trDict[el.dataset.o]?.[c] || el.textContent); });
+const langMap = { "Bazinis planas": { en: "Basic plan", es: "Plan básico", de: "Basisplan", ru: "Базовый план" }, "Individualus planas": { en: "Individual plan", es: "Plan individual", de: "Individueller Plan", ru: "Индивидуальный план" }, "VIP planas": { en: "VIP plan", es: "Plan VIP", de: "VIP-Plan", ru: "VIP-план" }, "Sukurti individualų planą ir matyti kainas": { en: "Create plan and see prices", es: "Crear plan y ver precios", de: "Plan erstellen & Preise sehen", ru: "Создать план и узнать цены" } };
+document.querySelectorAll('.lang-bar button').forEach(btn => btn.addEventListener('click', () => {
+  const code = btn.textContent.trim().toLowerCase();
+  document.querySelectorAll('h2,h3,p,a,button,summary,option').forEach(el => { if (el.children.length === 0) { if (!el.dataset.src) el.dataset.src = el.textContent.trim(); el.textContent = (code === 'lt') ? el.dataset.src : (langMap[el.dataset.src]?.[code] || el.textContent); } });
+  document.querySelectorAll('label').forEach(lbl => { const tn = Array.from(lbl.childNodes).find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) { if (!lbl.dataset.src) lbl.dataset.src = tn.textContent.trim(); tn.textContent = (code === 'lt') ? lbl.dataset.src : (langMap[lbl.dataset.src]?.[code] || tn.textContent); } });
 }));
 </script>
 </body>
