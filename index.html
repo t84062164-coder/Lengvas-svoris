@@ -156,7 +156,32 @@ function showPrices() {
   }
 </script>
 <script>
-const trFull = { "Apskaičiuoti savo planą": { en: "Calculate your plan", es: "Calcula tu plan", de: "Plan berechnen", ru: "Рассчитать свой план" }, "Programos dalyvių pavyzdžiai": { en: "Participant examples", es: "Ejemplos de participantes", de: "Teilnehmerbeispiele", ru: "Примеры участников" }, "Programos konsultantai": { en: "Program consultants", es: "Consultores del programa", de: "Programmberater", ru: "Консультанты программы" }, "Dažniausiai užduodami klausimai (DUK)": { en: "Frequently Asked Questions (FAQ)", es: "Preguntas frecuentes (FAQ)", de: "Häufig gestellte Fragen (FAQ)", ru: "Часто задаваемые вопросы (FAQ)" } };
+const trFull = { "Apskaičiuoti savo planą": { en: "Calculate your plan", es: "Calcula tu plan", de: "Plan berechnen", ru: "Рассчитать свой план" },
+  "Programos dalyvių pavyzdžiai": { en: "Participant examples", es: "Ejemplos de participantes", de: "Teilnehmerbeispiele", ru: "Примеры участников" },
+  "Programos konsultantai": { en: "Program consultants", es: "Consultores del programa", de: "Programmberater", ru: "Консультанты программы" },
+  "Programos trukmės skaičiuoklė": { en: "Program duration calculator", es: "Calculadora de duración", de: "Programmdauer-Rechner", ru: "Калькулятор длительности" },
+  "Dabartinis svoris (kg)": { en: "Current weight (kg)", es: "Peso actual (kg)", de: "Aktuelles Gewicht (kg)", ru: "Текущий вес (кг)" },
+  "Norimas svoris (kg)": { en: "Goal weight (kg)", es: "Peso deseado (kg)", de: "Wunschgewicht (kg)", ru: "Желаемый вес (кг)" },
+  "Individualaus plano anketa": { en: "Individual plan form", es: "Formulario del plan individual", de: "Individueller Plan-Fragebogen", ru: "Анкета индивидуального плана" },
+  "Lytis": { en: "Gender", es: "Sexo", de: "Geschlecht", ru: "Пол" },
+  "Moteris": { en: "Female", es: "Mujer", de: "Frau", ru: "Женщина" },
+  "Vyras": { en: "Male", es: "Hombre", de: "Mann", ru: "Мужчина" },
+  "Amžius (metai)": { en: "Age (years)", es: "Edad (años)", de: "Alter (Jahre)", ru: "Возраст (лет)" },
+  "Ūgis (cm)": { en: "Height (cm)", es: "Altura (cm)", de: "Größe (cm)", ru: "Рост (см)" },
+  "Darbas ir judrumas": { en: "Work and activity", es: "Trabajo y actividad", de: "Arbeit und Aktivität", ru: "Работа и активность" },
+  "Sukurti individualų planą ir matyti kainas": { en: "Create plan and see prices", es: "Crear plan y ver precios", de: "Plan erstellen & Preise sehen", ru: "Создать план и узнать цены" },
+  "Bazinis planas": { en: "Basic plan", es: "Plan básico", de: "Basisplan", ru: "Базовый план" },
+  "Individualus planas": { en: "Individual plan", es: "Plan individual", de: "Individueller Plan", ru: "Индивидуальный план" },
+  "VIP planas": { en: "VIP plan", es: "Plan VIP", de: "VIP-Plan", ru: "VIP-план" },
+  "Pasirinkti (13 €)": { en: "Select (13 €)", es: "Elegir (13 €)", de: "Wählen (13 €)", ru: "Выбрать (13 €)" },
+  "Pasirinkti (27 €)": { en: "Select (27 €)", es: "Elegir (27 €)", de: "Wählen (27 €)", ru: "Выбрать (27 €)" },
+  "Pasirinkti (47 €)": { en: "Select (47 €)", es: "Elegir (47 €)", de: "Wählen (47 €)", ru: "Выбрать (47 €)" },
+  "Dažniausiai užduodami klausimai (DUK)": { en: "Frequently Asked Questions (FAQ)", es: "Preguntas frecuentes (FAQ)", de: "Häufig gestellte Fragen (FAQ)", ru: "Часто задаваемые вопросы (FAQ)" },
+  "Ar reikės badauti ar pirkti brangius produktus?": { en: "Will I need to starve or buy expensive foods?", es: "¿Tendré que pasar hambre o comprar productos caros?", de: "Muss ich hungern oder teure Produkte kaufen?", ru: "Нужно ли голодать или покупать дорогие продукты?" },
+  "Ar programa tinka dirbantiems sėdimą darbą?": { en: "Is the program suitable for desk workers?", es: "¿El programa es apto para trabajos sedentarios?", de: "Ist das Programm für Schreibtischarbeit geeignet?", ru: "Подходит ли программа для сидячей работы?" },
+  "Kaip greitai matomi pirmieji rezultatai?": { en: "How quickly are first results visible?", es: "¿Qué tan rápido se ven los primeros resultados?", de: "Wie schnell sind erste Ergebnisse sichtbar?", ru: "Как быстро видны первые результаты?" },
+  "Ar mano įvesti sveikatos duomenys kam nors siunčiami?": { en: "Is my health data sent anywhere?", es: "¿Se envían mis datos de salud a alguien?", de: "Werden meine Gesundheitsdaten weitergegeben?", ru: "Передаются ли мои медицинские данные кому-либо?" },
+  "Kokiomis kortelėmis galima atsiskaityti?": { en: "Which cards are accepted?", es: "¿Con qué tarjetas se puede pagar?", de: "Welche Karten werden akzeptiert?", ru: "Какими картами можно оплатить?" } };
 document.querySelectorAll('.lang-bar button').forEach(b => b.addEventListener('click', () => {
   const l = b.textContent.trim().toLowerCase();
   document.querySelectorAll('h2,h3,p,a,button,summary,option,strong').forEach(el => { if (el.children.length === 0) { if (!el.dataset.s) el.dataset.s = el.textContent.trim(); el.textContent = (l === 'lt') ? el.dataset.s : (trFull[el.dataset.s]?.[l] || el.textContent); } });
