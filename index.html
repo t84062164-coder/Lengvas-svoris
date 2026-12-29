@@ -156,7 +156,7 @@ function showPrices() {
   }
 </script>
 <script>
-const trFull = { "Programos dalyvių pavyzdžiai": { en: "Participant examples", es: "Ejemplos de participantes", de: "Teilnehmerbeispiele", ru: "Примеры участников" }, "Programos konsultantai": { en: "Program consultants", es: "Consultores del programa", de: "Programmberater", ru: "Консультанты программы" }, "Dažniausiai užduodami klausimai (DUK)": { en: "Frequently Asked Questions (FAQ)", es: "Preguntas frecuentes (FAQ)", de: "Häufig gestellte Fragen (FAQ)", ru: "Часто задаваемые вопросы (FAQ)" } };
+const trFull = { "Apskaičiuoti savo planą": { en: "Calculate your plan", es: "Calcula tu plan", de: "Plan berechnen", ru: "Рассчитать свой план" }, "Programos dalyvių pavyzdžiai": { en: "Participant examples", es: "Ejemplos de participantes", de: "Teilnehmerbeispiele", ru: "Примеры участников" }, "Programos konsultantai": { en: "Program consultants", es: "Consultores del programa", de: "Programmberater", ru: "Консультанты программы" }, "Dažniausiai užduodami klausimai (DUK)": { en: "Frequently Asked Questions (FAQ)", es: "Preguntas frecuentes (FAQ)", de: "Häufig gestellte Fragen (FAQ)", ru: "Часто задаваемые вопросы (FAQ)" } };
 document.querySelectorAll('.lang-bar button').forEach(b => b.addEventListener('click', () => {
   const l = b.textContent.trim().toLowerCase();
   document.querySelectorAll('h2,h3,p,a,button,summary,option,strong').forEach(el => { if (el.children.length === 0) { if (!el.dataset.s) el.dataset.s = el.textContent.trim(); el.textContent = (l === 'lt') ? el.dataset.s : (trFull[el.dataset.s]?.[l] || el.textContent); } });
